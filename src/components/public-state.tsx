@@ -3,6 +3,35 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { IconX } from "@tabler/icons-react";
 
+// Strip browser-extension injected attributes (e.g. Bitdefender bis_skin_checked)
+// before React 19 hydrates the SSR tree.
+function stripExtensionAttrs() {
+  if (typeof document === "undefined") return;
+  for (const el of document.querySelectorAll("[bis_skin_checked], [bis_register]")) {
+    el.removeAttribute("bis_skin_checked");
+    el.removeAttribute("bis_register");
+  }
+}
+
+if (typeof document !== "undefined") {
+  stripExtensionAttrs();
+  window.addEventListener("DOMContentLoaded", stripExtensionAttrs);
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.target instanceof Element) {
+        m.target.removeAttribute("bis_skin_checked");
+        m.target.removeAttribute("bis_register");
+      }
+    }
+  });
+  observer.observe(document.documentElement, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["bis_skin_checked", "bis_register"],
+  });
+  window.setTimeout(() => observer.disconnect(), 5000);
+}
+
 export type CurrencyCode = "INR" | "USD" | "AED" | "GBP" | "EUR";
 export type LanguageCode = "EN" | "AR" | "FR" | "RU" | "SW";
 
@@ -223,6 +252,7 @@ const PublicStateContext = createContext<PublicStateContextValue | null>(null);
 export function PublicStateProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrency] = useState<CurrencyCode>("INR");
   const [language, setLanguage] = useState<LanguageCode>("EN");
+  const [preferencesReady, setPreferencesReady] = useState(false);
   const [drawer, setDrawer] = useState<PublicDrawer>(null);
   const [chatOpen, setChatOpen] = useState(false);
 
@@ -233,6 +263,31 @@ export function PublicStateProvider({ children }: { children: React.ReactNode })
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    try {
+      const savedCurrency = window.localStorage.getItem("aarogyaelite.currency") as CurrencyCode | null;
+      const savedLanguage = window.localStorage.getItem("aarogyaelite.language") as LanguageCode | null;
+      if (savedCurrency && savedCurrency in CURRENCY_RATES) setCurrency(savedCurrency);
+      if (savedLanguage && ["EN", "AR", "FR", "RU", "SW"].includes(savedLanguage)) setLanguage(savedLanguage);
+    } catch {
+      // Local preferences are optional; browsing remains available when storage is blocked.
+    } finally {
+      setPreferencesReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!preferencesReady) return;
+    const locale: Record<LanguageCode, string> = { EN: "en", AR: "ar", FR: "fr", RU: "ru", SW: "sw" };
+    document.documentElement.lang = locale[language];
+    try {
+      window.localStorage.setItem("aarogyaelite.currency", currency);
+      window.localStorage.setItem("aarogyaelite.language", language);
+    } catch {
+      // No action needed when browser storage is unavailable.
+    }
+  }, [currency, language, preferencesReady]);
 
   function formatFromInr(inr: number) {
     const cfg = CURRENCY_RATES[currency];

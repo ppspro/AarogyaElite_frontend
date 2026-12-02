@@ -508,6 +508,7 @@ export function InnerHero({
       <section className="page-hero figma-inner-hero">
         <div
           className="hero-photo"
+          suppressHydrationWarning
           style={{
             backgroundImage: `linear-gradient(90deg, rgba(247,246,242,.97) 0%,rgba(247,246,242,.88) 46%,rgba(247,246,242,.24) 85%), url(${image})`,
           }}
