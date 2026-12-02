@@ -679,3 +679,160 @@ main > section, .records-banner, .cta-band, .service-card, .wg-card, .figma-spec
 .wellness-landscapes-section{padding:112px 0}.wellness-landscapes-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}.wellness-landscape{position:relative;height:290px;border-radius:10px;overflow:hidden;background:var(--navy)}.wellness-landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,39,64,.78),rgba(0,39,64,.03) 65%)}.wellness-landscape img{width:100%;height:100%;object-fit:cover;display:block}.wellness-landscape strong{position:absolute;z-index:1;left:18px;right:16px;bottom:18px;color:#fff;font:500 22px/1.15 var(--serif)}
 @media(max-width:900px){.wellness-day-grid{grid-template-columns:repeat(3,1fr);row-gap:30px}.wellness-day-step:nth-child(3){border-right:0}.wellness-clinical-grid{grid-template-columns:1fr;gap:38px}.wellness-landscapes-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.wellness-itinerary-card>img{height:190px}.wellness-day-section,.wellness-landscapes-section{padding:70px 0}.wellness-day-grid,.wellness-landscapes-grid{grid-template-columns:1fr 1fr}.wellness-day-step:nth-child(n){border-right:0}.wellness-clinical-section{padding:70px 0}.wellness-clinical-grid ul{grid-template-columns:1fr}.wellness-clinical-grid img{height:270px}.wellness-landscape{height:210px}}
+
+/* Mobile responsive hero, enhanced hamburger drawer, and infinite card marquee */
+@media(max-width:768px){
+  html,body{max-width:100%;overflow-x:clip}
+  .shell{padding-left:16px;padding-right:16px}
+  .site-header{height:68px}
+  .header-inner{gap:10px}
+  .brand img{max-width:170px;height:auto}
+
+  /* Homepage & Inner-page Mobile Heroes */
+  .figma-hero{min-height:auto!important;padding:18px 0 26px!important;background-position:center center}
+  .figma-hero-wrap{padding:0 16px!important;max-width:100%!important;width:100%!important}
+  .figma-hero-card{width:100%!important;max-width:100%!important;padding:24px 18px!important;border-radius:14px!important;box-sizing:border-box}
+  .figma-hero-card h1{font-size:clamp(28px,7.8vw,36px)!important;line-height:1.08!important;letter-spacing:-0.8px!important;margin:0 0 12px!important}
+  .figma-hero-card p{font-size:14.5px!important;line-height:1.58!important;margin:0 0 18px!important}
+  .hero-actions{display:flex;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  .hero-actions .button{width:100%!important;justify-content:center!important;padding:13px 16px!important;font-size:14px!important;white-space:normal!important;text-align:center}
+  .hero-stats-grid{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:20px!important}
+  .hero-stat{padding:12px 10px!important}
+
+  .page-hero,.figma-inner-hero,.ips-hero,.tr-hero,.why-figma-hero,.journey-page-hero{min-height:auto!important;padding:34px 0 38px!important}
+  .hero-copy{padding:14px 0!important}
+  .page-hero h1,.ips-hero h1,.tr-hero h1,.why-figma-hero h1{font-size:clamp(28px,7.5vw,36px)!important;line-height:1.1!important;letter-spacing:-0.8px!important}
+  .page-hero p,.ips-hero p,.tr-hero p,.why-figma-hero p{font-size:14.5px!important;line-height:1.58!important;margin:12px 0 18px!important}
+  .why-hero-bento,.tr-stats-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+
+  .navy-action-bar .navy-action-inner{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:12px 0!important}
+  .navy-action-bar a{font-size:12px!important;padding:9px 10px!important;text-align:center;justify-content:center}
+
+  /* Enhanced Mobile Hamburger Drawer */
+  .site-header .mobile-menu{
+    position:fixed;
+    top:68px;
+    left:0;
+    right:0;
+    max-height:calc(100dvh - 68px);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    background:#ffffff;
+    border-top:1px solid #e6e4de;
+    border-bottom:1px solid #e6e4de;
+    box-shadow:0 20px 44px rgba(0,39,64,.16);
+    padding:16px 16px 88px;
+    z-index:90;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .mobile-menu-utility{
+    background:#f6f8f7;
+    border:1px solid #e3e8e5;
+    border-radius:12px;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .mobile-menu-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mobile-utility-select{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    background:#fff;
+    border:1px solid #dde3df;
+    border-radius:8px;
+    padding:7px 10px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+  .mobile-utility-select select{
+    border:0;
+    background:transparent;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--navy);
+    outline:none;
+    cursor:pointer;
+  }
+  .mobile-menu-desk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mobile-desk-label{font-size:12px;font-weight:650;color:var(--navy)}
+  .mobile-menu-nav{display:flex;flex-direction:column;border-top:1px solid #eceae4}
+  .mobile-nav-link,.mobile-nav-accordion{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 4px;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid #eceae4;
+    font-size:15.5px;
+    font-weight:600;
+    color:var(--navy);
+    text-align:left;
+    cursor:pointer;
+  }
+  .mobile-nav-accordion svg{transition:transform .2s ease;color:var(--muted)}
+  .mobile-nav-group.is-open .mobile-nav-accordion svg{transform:rotate(180deg);color:var(--green)}
+  .mobile-nav-sublist{
+    display:flex;
+    flex-direction:column;
+    padding:6px 0 10px 14px;
+    border-bottom:1px solid #eceae4;
+    background:#faf9f6;
+  }
+  .mobile-nav-sublink{
+    padding:9px 10px;
+    font-size:13.5px;
+    font-weight:500;
+    color:#365063;
+    border-radius:6px;
+  }
+  .mobile-nav-sublink:hover{background:#eff3f0;color:var(--green)}
+  .mobile-menu-actions{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+  .mobile-menu-primary-cta{width:100%;justify-content:center;padding:14px 18px;font-size:14.5px}
+  .mobile-menu-secondary-cta{width:100%;justify-content:center;padding:12px 18px;font-size:14px}
+
+  /* Infinite Medium-Pace Mobile Horizontal Marquee for Card Grids */
+  .mobile-marquee-active{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    gap:14px!important;
+    padding:4px 2px 10px!important;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    scroll-behavior:auto!important;
+    align-items:stretch!important;
+  }
+  .mobile-marquee-active::-webkit-scrollbar{display:none}
+  .mobile-marquee-active>*{
+    flex:0 0 268px!important;
+    min-width:268px!important;
+    max-width:268px!important;
+    margin:0!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+  .mobile-marquee-active.hospital-logo-grid>*{
+    flex:0 0 195px!important;
+    min-width:195px!important;
+    max-width:195px!important;
+  }
+  .mobile-marquee-active.why-sanctuary-grid>*,
+  .mobile-marquee-active.wg-grid>*{
+    flex:0 0 296px!important;
+    min-width:296px!important;
+    max-width:296px!important;
+  }
+  .mobile-marquee-active.wellness-landscapes-grid>*{
+    flex:0 0 220px!important;
+    min-width:220px!important;
+    max-width:220px!important;
+  }
+}

@@ -77,6 +77,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<string | null>("Services");
   const navRef = useRef<HTMLElement | null>(null);
   const { language, setLanguage, currency, setCurrency } = usePublicState();
   const ui = getPublicUiCopy(language);
@@ -214,31 +215,107 @@ export function Header() {
           </button>
         </div>
         {open && (
-          <div className="mobile-menu">
-            {nav.map(([label, href]) => (
-              <div key={href}>
-                <Link href={href} onClick={() => setOpen(false)}>
-                  {navLabel[label] || label}
-                </Link>
-                {NAV_DROPDOWNS[label] && (
-                  <div style={{ paddingLeft: 14, display: "flex", flexDirection: "column" }}>
-                    {NAV_DROPDOWNS[label].map(([subLabel, subHref]) => (
-                      <Link
-                        href={subHref}
-                        key={subHref}
-                        onClick={() => setOpen(false)}
-                        style={{ fontSize: 13, color: "var(--muted)", borderBottom: "1px solid #f4f4f2" }}
-                      >
-                         {dropdownLabel[subLabel] || subLabel}
-                      </Link>
+          <div className="mobile-menu" role="dialog" aria-label="Mobile navigation">
+            <div className="mobile-menu-utility">
+              <div className="mobile-menu-selects">
+                <label className="mobile-utility-select" aria-label="Language selector">
+                  <span>Lang</span>
+                  <select
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                  >
+                    <option value="EN">EN</option>
+                    <option value="AR">AR</option>
+                    <option value="FR">FR</option>
+                    <option value="RU">RU</option>
+                    <option value="SW">SW</option>
+                  </select>
+                </label>
+                <label className="mobile-utility-select" aria-label="Currency selector">
+                  <span>Currency</span>
+                  <select
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                  >
+                    {(Object.keys(CURRENCY_RATES) as CurrencyCode[]).map((c) => (
+                      <option key={c} value={c}>
+                        {CURRENCY_RATES[c].label}
+                      </option>
                     ))}
-                  </div>
-                )}
+                  </select>
+                </label>
               </div>
-            ))}
-            <Link href="/request-consultation" onClick={() => setOpen(false)}>
-               {ui.consultation}
-            </Link>
+              <div className="mobile-menu-desk-row">
+                <span className="mobile-desk-label">+91 24/7 International Desk</span>
+                <a href="tel:+919800000098" className="sos-pill" onClick={() => setOpen(false)}>
+                  <IconPhoneCall size={11} /> SOS · Call urgent help
+                </a>
+              </div>
+            </div>
+
+            <div className="mobile-menu-nav">
+              {nav.map(([label, href]) => {
+                const subItems = NAV_DROPDOWNS[label];
+                if (!subItems) {
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      className="mobile-nav-link"
+                      onClick={() => setOpen(false)}
+                    >
+                      <span>{navLabel[label] || label}</span>
+                      <IconArrowRight size={15} />
+                    </Link>
+                  );
+                }
+                const expanded = mobileGroup === label;
+                return (
+                  <div key={href} className={`mobile-nav-group ${expanded ? "is-open" : ""}`}>
+                    <button
+                      type="button"
+                      className="mobile-nav-accordion"
+                      aria-expanded={expanded}
+                      onClick={() => setMobileGroup(expanded ? null : label)}
+                    >
+                      <span>{navLabel[label] || label}</span>
+                      <IconChevronDown size={16} />
+                    </button>
+                    {expanded && (
+                      <div className="mobile-nav-sublist">
+                        {subItems.map(([subLabel, subHref]) => (
+                          <Link
+                            href={subHref}
+                            key={subHref}
+                            className="mobile-nav-sublink"
+                            onClick={() => setOpen(false)}
+                          >
+                            {dropdownLabel[subLabel] || subLabel}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mobile-menu-actions">
+              <Link
+                href="/request-consultation"
+                className="button mobile-menu-primary-cta"
+                onClick={() => setOpen(false)}
+              >
+                {ui.consultation} <IconArrowRight size={16} />
+              </Link>
+              <Link
+                href="/upload-reports"
+                className="button button-outline mobile-menu-secondary-cta"
+                onClick={() => setOpen(false)}
+              >
+                <IconFileText size={16} /> Medical Reports Upload
+              </Link>
+            </div>
           </div>
         )}
       </header>
