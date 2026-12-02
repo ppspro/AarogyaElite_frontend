@@ -61,6 +61,8 @@ const MOBILE_MARQUEE_SELECTOR = [
   ".tr-suite-grid",
   ".tr-phase-grid",
   ".tr-surgery-grid",
+  ".tr-surgeries-grid",
+  ".explore-grid",
 ].join(", ");
 
 export function MotionOrchestrator() {
