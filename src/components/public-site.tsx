@@ -27,6 +27,7 @@ import {
 import { MotionOrchestrator } from "@/components/motion-orchestrator";
 import type { PageContent } from "@/lib/content";
 import { api } from "@/lib/api/client";
+import { getPublicUiCopy } from "@/lib/public-i18n";
 
 const nav = [
   ["About Us", "/about"],
@@ -78,6 +79,27 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const { language, setLanguage, currency, setCurrency } = usePublicState();
+  const ui = getPublicUiCopy(language);
+  const navLabel: Record<string, string> = {
+    "About Us": ui.about,
+    Services: ui.services,
+    Treatments: ui.treatments,
+    Hospitals: ui.hospitals,
+    "Why India": ui.whyIndia,
+    Stories: ui.stories,
+  };
+  const dropdownLabel: Record<string, string> = {
+    "International Patient Services": ui.internationalServices,
+    "Patient Journey": ui.patientJourney,
+    "Visa Assistance": ui.visaAssistance,
+    "Travel & Accommodation": ui.travelAccommodation,
+    "Treatments & Medical Procedures": ui.treatmentsProcedures,
+    Specialties: ui.specialties,
+    "Wellness & Longevity": ui.wellness,
+    "Cosmetic, Dental, Stem Cell & IVF": ui.advancedCare,
+    "Why India": ui.whyIndia,
+    "Countries We Serve": ui.countries,
+  };
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -100,8 +122,8 @@ export function Header() {
     <>
       <div className="topbar">
         <div className="shell topbar-inner">
-          <span className="topbar-left">24/7 International Desk</span>
-          <span className="topbar-center">Discreet support. Personal attention.</span>
+          <span className="topbar-left">{ui.desk}</span>
+          <span className="topbar-center">{ui.discretion}</span>
           <span className="topbar-right">
             <label className="topbar-select-wrap" aria-label="Language selector">
               <select
@@ -141,7 +163,7 @@ export function Header() {
               if (!items) {
                 return (
                   <Link href={href} key={href} onClick={() => setOpenDropdown(null)}>
-                    {label}
+                    {navLabel[label] || label}
                   </Link>
                 );
               }
@@ -154,7 +176,7 @@ export function Header() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenDropdown(isOpen ? null : label)}
                   >
-                    {label} <IconChevronDown size={14} />
+                     {navLabel[label] || label} <IconChevronDown size={14} />
                   </button>
                   {isOpen && (
                     <div className="nav-dropdown-card" role="menu">
@@ -165,7 +187,7 @@ export function Header() {
                           role="menuitem"
                           onClick={() => setOpenDropdown(null)}
                         >
-                          {subLabel}
+                           {dropdownLabel[subLabel] || subLabel}
                         </Link>
                       ))}
                     </div>
@@ -184,7 +206,7 @@ export function Header() {
               </a>
             </div>
             <Link className="button button-sm header-consult-btn" href="/request-consultation">
-              Get Free Consultation
+              {ui.consultation}
             </Link>
           </div>
           <button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Open menu">
@@ -196,7 +218,7 @@ export function Header() {
             {nav.map(([label, href]) => (
               <div key={href}>
                 <Link href={href} onClick={() => setOpen(false)}>
-                  {label}
+                  {navLabel[label] || label}
                 </Link>
                 {NAV_DROPDOWNS[label] && (
                   <div style={{ paddingLeft: 14, display: "flex", flexDirection: "column" }}>
@@ -207,7 +229,7 @@ export function Header() {
                         onClick={() => setOpen(false)}
                         style={{ fontSize: 13, color: "var(--muted)", borderBottom: "1px solid #f4f4f2" }}
                       >
-                        {subLabel}
+                         {dropdownLabel[subLabel] || subLabel}
                       </Link>
                     ))}
                   </div>
@@ -215,7 +237,7 @@ export function Header() {
               </div>
             ))}
             <Link href="/request-consultation" onClick={() => setOpen(false)}>
-              Get Free Consultation
+               {ui.consultation}
             </Link>
           </div>
         )}
