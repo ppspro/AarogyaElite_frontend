@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <g transform="translate(18,19)">
+    <circle cx="14" cy="14" r="11" stroke="#F59E0B" stroke-width="3" stroke-dasharray="14 6"/>
+    <circle cx="14" cy="14" r="6" fill="#0D9488"/>
+    <circle cx="5" cy="8" r="3" fill="#E11D48"/>
+    <circle cx="23" cy="8" r="3" fill="#2563EB"/>
+    <circle cx="23" cy="21" r="3" fill="#16A34A"/>
+  </g>
+  <text x="52" y="31" font-family="Georgia,serif" font-size="10.5" font-weight="700" fill="#1F2937">Kokilaben Dhirubhai Ambani</text>
+  <text x="52" y="42" font-family="Arial,sans-serif" font-size="6.8" fill="#6B7280">Hospital &amp; Medical Research Institute</text>
+  <text x="128" y="54" font-family="Georgia,serif" font-size="8" font-style="italic" fill="#1F2937">Every Life Matters</text>
+</svg>

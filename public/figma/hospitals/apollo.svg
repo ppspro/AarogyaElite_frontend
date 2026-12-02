@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <rect width="220" height="68" fill="none"/>
+  <g transform="translate(18,14)">
+    <path d="M18 2L32 24H24L18 14L12 24H4L18 2Z" fill="#007C91"/>
+    <path d="M18 17C22 17 25 20 25 24C25 28 22 31 18 31C14 31 11 28 11 24C11 20 14 17 18 17Z" fill="#F5A623"/>
+    <path d="M8 33H28" stroke="#007C91" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="62" y="34" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#007C91" letter-spacing="0.8">APOLLO</text>
+  <text x="62" y="51" font-family="Georgia,serif" font-size="13.5" font-weight="600" fill="#007C91" letter-spacing="1.1">HOSPITALS</text>
+</svg>

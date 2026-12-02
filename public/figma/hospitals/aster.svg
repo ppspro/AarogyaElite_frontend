@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <g transform="translate(18,11)">
+    <polygon points="22,2 42,38 2,38" fill="#005596"/>
+    <polygon points="22,2 32,20 12,20" fill="#1FA398"/>
+    <polygon points="12,20 22,38 2,38" fill="#2D9CDB"/>
+    <polygon points="32,20 42,38 22,38" fill="#4B5563" opacity="0.5"/>
+  </g>
+  <text x="72" y="35" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#16324F">Aster</text>
+  <text x="72" y="54" font-family="Arial,sans-serif" font-size="17" font-weight="500" fill="#16324F">Medcity</text>
+</svg>

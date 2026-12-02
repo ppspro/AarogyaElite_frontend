@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <g transform="translate(14,13)">
+    <path d="M16 2H26V16H40V26H26V40H16V26H2V16H16V2Z" stroke="#E05A2B" stroke-width="1.6" fill="none"/>
+    <path d="M19 5V37M23 5V37M5 19H37M5 23H37" stroke="#6B7280" stroke-width="1.2"/>
+  </g>
+  <text x="64" y="37" font-family="Arial,sans-serif" font-size="22" font-weight="500" fill="#5A636A" letter-spacing="-0.4">medanta</text>
+  <text x="108" y="51" font-family="Arial,sans-serif" font-size="8.5" font-weight="600" fill="#6B7280" letter-spacing="1.4">THE MEDICITY</text>
+</svg>

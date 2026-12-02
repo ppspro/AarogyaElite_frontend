@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <g transform="translate(24,10)">
+    <circle cx="15" cy="7" r="4" fill="#E31837"/>
+    <path d="M6 15C10 12 20 12 24 15L21 31H9L6 15Z" fill="#009E49"/>
+    <path d="M15 15V31" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <text x="62" y="35" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#009E49" letter-spacing="-0.5">Fortis</text>
+  <line x1="62" y1="41" x2="176" y2="41" stroke="#E31837" stroke-width="1.8"/>
+  <text x="62" y="55" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#1F2937" letter-spacing="3.5">HOSPITALS</text>
+</svg>
